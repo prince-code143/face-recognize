@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Face Recognition System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/dist/css/boxicons.css">
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white min-h-screen flex flex-col items-center font-sans">
+    <div class="max-w-4xl w-full bg-slate-800/60 backdrop-blur-sm rounded-2xl shadow-2xl p-6 flex flex-col items-center border border-slate-700">
+        <h1 class="text-3xl font-bold mb-6 text-indigo-400 flex items-center gap-2">
+            <i class="bx bxs-badge-line"></i> Live Face Recognition
+        </h1>
+
+        <div id="loading" class="text-yellow-400 mb-4 font-semibold text-lg">Loading AI Models, please wait...</div>
+
+        <div class="relative w-full max-w-xl aspect-video bg-black rounded-xl overflow-hidden shadow-lg mb-6 border-2 border-slate-600">
+            <video id="video" autoplay muted playsinline class="w-full h-full object-cover"></video>
+            <canvas id="overlay" class="absolute top-0 left-0 w-full h-full"></canvas>
+        </div>
+
+        <div class="w-full max-w-md bg-slate-700/80 p-4 rounded-xl flex flex-col gap-3">
+            <h2 class="text-lg font-semibold text-indigo-300 flex items-center gap-2">
+                <i class="bx bxs-user-plus"></i> Add New Person
+            </h2>
+            <input type="text" id="personName" placeholder="Enter Name" class="px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 focus:outline-none focus:border-indigo-500 transition duration-200" />
+            <button id="registerBtn" disabled class="bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-2 rounded-lg transition duration-200 flex items-center justify-center gap-2">
+                <i class="bx bxs-camera"></i> Capture & Register
+            </button>
+        </div>
+
+        <div id="status" class="mt-4 text-sm text-slate-400"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
